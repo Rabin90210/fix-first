@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src https://api.osv.dev; form-action 'none'; base-uri 'none'">
+  <title>Fix First</title>
+  <meta name="description" content="Find vulnerable packages in a project and see which to update first.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Fix First</h1>
+    <p class="muted">Finds packages with known vulnerabilities in a project, and shows which to update first.</p>
+  </header>
+  <form id="form" class="panel">
+    <div>
+      <label for="input">Paste package-lock.json, package.json, requirements.txt or go.mod</label>
+      <textarea id="input" rows="9" spellcheck="false"></textarea>
+    </div>
+    <div class="row">
+      <button class="primary" id="go">Check packages</button>
+      <button type="button" id="open">Open file</button>
+      <button type="button" id="sample">Example project</button>
+      <input id="file" class="visually-hidden" type="file" tabindex="-1" aria-label="Package file">
+    </div>
+    <p class="muted">Package names and versions are sent to OSV, a public vulnerability database. The rest of the file stays on this computer.</p>
+  </form>
+  <p id="status" role="status" hidden></p>
+  <p id="error" class="error" role="alert" hidden></p>
+  <section id="result" class="panel" aria-live="polite" hidden></section>
+</main>
+<script src="src/manifests.js"></script>
+<script src="src/rank.js"></script>
+<script src="src/osv.js"></script>
+<script src="src/sample.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
